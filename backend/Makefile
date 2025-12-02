@@ -3,7 +3,7 @@ install:
 	pip install -r requirements-dev.txt
 
 test:
-	pytest
+	PYTHONPATH=. pytest
 
 lint:
 	flake8 app
