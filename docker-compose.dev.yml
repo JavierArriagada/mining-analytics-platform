@@ -9,6 +9,8 @@ services:
       - ./backend:/app
       - ./data:/app/data
     environment:
+      - FLASK_APP=app:create_app
+      - FLASK_ENV=development
       - FLASK_DEBUG=1
       - DATABASE_URL=postgresql://mining_user:mining_pass@db:5432/mining_analytics
 

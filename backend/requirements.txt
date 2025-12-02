@@ -2,8 +2,12 @@ flask
 flask-sqlalchemy
 flask-migrate
 flask-cors
+flask-jwt-extended
+flask-marshmallow
+marshmallow-sqlalchemy
 python-dotenv
 psycopg2-binary
+pymssql
 gunicorn
 pandas
 numpy

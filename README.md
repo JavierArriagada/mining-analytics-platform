@@ -2,9 +2,26 @@
 
 Plataforma de analítica para minería con React, Flask y Dash.
 
+## 📚 Documentación
+
+**¡IMPORTANTE!** Este proyecto tiene documentación completa organizada por fases:
+
+- 📖 **[ÍNDICE DE DOCUMENTACIÓN](DOCUMENTACION_INDICE.md)** ← **EMPIEZA AQUÍ**
+
+### Documentación por Fase
+- [Fase 0: Planificación y Arquitectura](FASE_0_PLANIFICACION.md)
+- [Fase 1: Infraestructura Base](FASE_1_INFRAESTRUCTURA.md)
+- [Fase 2: Backend Core](FASE_2_BACKEND_CORE.md)
+- [Fase 2.1: API REST y Servicios](backend/FASE_2.1_DOCUMENTACION.md)
+
+### Referencias Rápidas
+- [API Reference](backend/API_REFERENCE.md) - Endpoints y ejemplos
+- [Testing Guide](backend/tests/README.md) - Cómo ejecutar tests
+- [Backend README](backend/README.md) - Backend overview
+
 ## Arquitectura
 
-Ver `architecture_plan.md` para detalles completos.
+Ver `FASE_0_PLANIFICACION.md` para detalles completos de arquitectura y decisiones de diseño.
 
 ## Requisitos Previos
 

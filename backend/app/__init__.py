@@ -20,6 +20,10 @@ def create_app(config_name=None):
     # Register CLI Commands
     from .cli import register_commands
     register_commands(app)
+
+    # Register Error Handlers
+    from .utils.errors import register_error_handlers
+    register_error_handlers(app)
     
     # Register Models (Import them so Alembic/SQLAlchemy detects them)
     from app.models.user import User
@@ -62,6 +66,5 @@ def init_extensions(app):
 
 def register_blueprints(app):
     # Import blueprints here to avoid circular imports
-    # from .api import api_bp
-    # app.register_blueprint(api_bp, url_prefix='/api')
-    pass
+    from .api import register_blueprints as register_api_blueprints
+    register_api_blueprints(app)
