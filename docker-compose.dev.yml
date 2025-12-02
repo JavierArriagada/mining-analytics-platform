@@ -7,8 +7,10 @@ services:
       - "5000:5000"
     volumes:
       - ./backend:/app
+      - ./data:/app/data
     environment:
       - FLASK_DEBUG=1
+      - DATABASE_URL=postgresql://mining_user:mining_pass@db:5432/mining_analytics
 
   frontend:
     command: npm run dev -- --host 0.0.0.0
@@ -26,11 +28,12 @@ services:
       - ./dash-app:/app
     environment:
       - DASH_DEBUG=true
+      - DATABASE_URL=postgresql://mining_user:mining_pass@db:5432/mining_analytics
 
   db:
     image: postgres:15-alpine
     ports:
-      - "5432:5432"
+      - "5476:5432"
     environment:
       - POSTGRES_USER=mining_user
       - POSTGRES_PASSWORD=mining_pass
