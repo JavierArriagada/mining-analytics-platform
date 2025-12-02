@@ -38,15 +38,6 @@ def create_app(config_name=None):
     except ImportError:
         pass
 
-    @app.route('/health')
-    def health():
-        # Check DB connection
-        adapter = DatabaseFactory.create_adapter(app.config.get('DATABASE_TYPE'))
-        db_status = adapter.health_check()
-        return {
-            'status': 'ok',
-            'database': 'connected' if db_status else 'disconnected'
-        }
 
     return app
 
