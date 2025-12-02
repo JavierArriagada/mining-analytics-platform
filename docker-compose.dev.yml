@@ -1,0 +1,44 @@
+version: '3.8'
+
+services:
+  backend:
+    command: flask run --host=0.0.0.0 --port=5000 --reload
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./backend:/app
+    environment:
+      - FLASK_DEBUG=1
+
+  frontend:
+    command: npm run dev -- --host 0.0.0.0
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+
+  dash:
+    command: python app/app.py
+    ports:
+      - "8050:8050"
+    volumes:
+      - ./dash-app:/app
+    environment:
+      - DASH_DEBUG=true
+
+  db:
+    image: postgres:15-alpine
+    ports:
+      - "5432:5432"
+    environment:
+      - POSTGRES_USER=mining_user
+      - POSTGRES_PASSWORD=mining_pass
+      - POSTGRES_DB=mining_analytics
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - mining-net
+
+volumes:
+  postgres_data:

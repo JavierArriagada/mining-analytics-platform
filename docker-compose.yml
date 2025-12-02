@@ -1,0 +1,32 @@
+version: '3.8'
+
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.backend
+    environment:
+      - FLASK_ENV=${FLASK_ENV}
+      - DATABASE_URL=${DATABASE_URL}
+    networks:
+      - mining-net
+
+  frontend:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.frontend
+    networks:
+      - mining-net
+
+  dash:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.dash
+    environment:
+      - DATABASE_URL=${DATABASE_URL}
+    networks:
+      - mining-net
+
+networks:
+  mining-net:
+    driver: bridge
