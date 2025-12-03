@@ -18,6 +18,8 @@ Plataforma de analítica para minería con React, Flask y Dash.
 - [API Reference](backend/API_REFERENCE.md) - Endpoints y ejemplos
 - [Testing Guide](backend/tests/README.md) - Cómo ejecutar tests
 - [Backend README](backend/README.md) - Backend overview
+- [Database Setup](DATABASE_SETUP.md) - Configuración de bases de datos (PostgreSQL, SQLite, MSSQL, Cloud)
+- [Quick Fix](QUICK_FIX.md) - Solución rápida para problemas de conexión a BD
 
 ## Arquitectura
 
@@ -34,6 +36,10 @@ Ver `FASE_0_PLANIFICACION.md` para detalles completos de arquitectura y decision
 
 1. Clonar el repositorio
 2. Copiar `.env.example` a `.env`
+   ```bash
+   cp .env.example .env
+   ```
+   > **Nota**: El archivo `.env.example` está configurado por defecto para usar PostgreSQL con Docker. Si quieres usar otra base de datos, consulta [DATABASE_SETUP.md](DATABASE_SETUP.md).
 3. Ejecutar `make install-all` (o instalar dependencias manualmente)
 ## Ejecución de Servicios
 
@@ -68,9 +74,11 @@ Permite ver los logs de cada servicio en terminales independientes. Debes abrir 
    make dev-dash-docker
    ```
 
-## Conexión a Base de Datos (DBeaver / PgAdmin)
+## Configuración de Base de Datos
 
-Para conectarte a la base de datos PostgreSQL corriendo en Docker:
+### PostgreSQL con Docker (Por defecto)
+
+El proyecto está configurado por defecto para usar PostgreSQL con Docker. Después de ejecutar `make dev-db`, puedes conectarte con:
 
 - **Tipo de Base de Datos**: PostgreSQL
 - **Host**: `localhost`
@@ -79,7 +87,22 @@ Para conectarte a la base de datos PostgreSQL corriendo en Docker:
 - **Username**: `mining_user`
 - **Password**: `mining_pass`
 
-> **Nota**: Asegúrate de que el contenedor de base de datos esté corriendo (`make dev-db` o `make dev`).
+### Otras Bases de Datos
+
+El sistema soporta múltiples bases de datos:
+- **PostgreSQL** (Docker, local, o en la nube - AWS RDS, Google Cloud SQL, Azure)
+- **SQLite** (para desarrollo rápido sin Docker)
+- **Microsoft SQL Server** (para entornos corporativos)
+
+Para cambiar de base de datos o configurar bases de datos en la nube, consulta la guía completa: [DATABASE_SETUP.md](DATABASE_SETUP.md)
+
+### Verificar Conexión
+
+```bash
+curl http://localhost:5000/api/health/db
+```
+
+Debe retornar `"db_type": "postgresql"` (no "sqlite").
 
 ## Comandos Útiles
 

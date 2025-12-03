@@ -27,15 +27,30 @@ def db_health_check():
     """Database health check"""
     try:
         from flask import current_app
-        adapter = DatabaseFactory.create_adapter(current_app.config.get('DATABASE_TYPE'))
+        import os
+
+        # Get DATABASE_TYPE from config
+        db_type_from_config = current_app.config.get('DATABASE_TYPE')
+        db_type_from_env = os.environ.get('DATABASE_TYPE')
+        db_url_from_config = current_app.config.get('DATABASE_URL')
+        db_url_from_env = os.environ.get('DATABASE_URL')
+
+        adapter = DatabaseFactory.create_adapter(db_type_from_config)
         db_status = adapter.health_check()
         conn_info = adapter.get_connection_info()
-        
+
         return jsonify({
             'success': True,
             'data': {
                 'status': 'connected' if db_status else 'disconnected',
-                'db_type': conn_info.get('type')
+                'db_type': conn_info.get('type'),
+                'db_url': conn_info.get('url', '').split('@')[-1] if conn_info.get('url') else None,  # Hide credentials
+                'debug_info': {
+                    'DATABASE_TYPE_from_config': db_type_from_config,
+                    'DATABASE_TYPE_from_env': db_type_from_env,
+                    'DATABASE_URL_from_config': db_url_from_config.split('@')[-1] if db_url_from_config else None,
+                    'DATABASE_URL_from_env': db_url_from_env.split('@')[-1] if db_url_from_env else None
+                }
             },
             'meta': {
                 'timestamp': datetime.utcnow().isoformat(),
@@ -43,10 +58,12 @@ def db_health_check():
             }
         })
     except Exception as e:
+        import traceback
         return jsonify({
             'success': False,
             'error': {
                 'code': 'DB_ERROR',
-                'message': str(e)
+                'message': str(e),
+                'traceback': traceback.format_exc()
             }
         }), 500
