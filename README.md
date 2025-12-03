@@ -4,34 +4,80 @@ Plataforma de analítica para minería con React, Flask y Dash.
 
 ## 📚 Documentación
 
-**¡IMPORTANTE!** Este proyecto tiene documentación completa organizada por fases:
+**¡IMPORTANTE!** Este proyecto tiene documentación completa organizada por componentes:
 
-- 📖 **[ÍNDICE DE DOCUMENTACIÓN](docs/DOCUMENTACION_INDICE.md)** ← **EMPIEZA AQUÍ**
+- 📖 **[ÍNDICE DE DOCUMENTACIÓN](docs/README.md)** ← **EMPIEZA AQUÍ**
+- 🗂️ **[ESTRUCTURA DE DOCUMENTACIÓN](docs/ESTRUCTURA_DOCUMENTACION.md)** - Mapa completo de docs
 
-### Documentación por Fase
-- [Fase 0: Planificación y Arquitectura](docs/FASE_0_PLANIFICACION.md)
-- [Fase 1: Infraestructura Base](docs/FASE_1_INFRAESTRUCTURA.md)
-- [Fase 2: Backend Core](docs/FASE_2_BACKEND_CORE.md)
-- [Fase 2.1: API REST y Servicios](backend/FASE_2.1_DOCUMENTACION.md)
-- [Fase 3: Frontend React/TypeScript](docs/FASE_3_FRONTEND.md)
+### Documentación por Componente
+
+#### Backend
+- [Backend README](docs/backend/README.md) - Guía principal
+- [API Reference](docs/backend/API_REFERENCE.md) - Endpoints y ejemplos
+- [API Completa](docs/backend/FASE_2.1_DOCUMENTACION.md) - Documentación detallada
+- [Testing Backend](docs/backend/TESTING.md) - Guía de testing
+
+#### Frontend
+- [Frontend README](docs/frontend/README.md) - Guía principal
+- [Testing Frontend](docs/frontend/TESTING.md) - Testing con Vitest
+
+#### Dash App
+- [Dash App README](docs/dash-app/README.md) - Aplicación de visualización
+
+#### Base de Datos
+- [Database Setup](docs/database/DATABASE_SETUP.md) - PostgreSQL, SQLite, MSSQL, Cloud
 
 ### Referencias Rápidas
-- [Guía de Comandos Make](docs/MAKEFILE_GUIDE.md) - Todos los comandos disponibles
-- [API Reference](backend/API_REFERENCE.md) - Endpoints y ejemplos
-- [Testing Guide](backend/tests/README.md) - Cómo ejecutar tests
-- [Backend README](backend/README.md) - Backend overview
-- [Database Setup](docs/DATABASE_SETUP.md) - Configuración de bases de datos (PostgreSQL, SQLite, MSSQL, Cloud)
-- [Quick Fix](docs/QUICK_FIX.md) - Solución rápida para problemas de conexión a BD
+- [Quick Reference](docs/guides/QUICK_REFERENCE.md) - Comandos esenciales
+- [Guía de Comandos Make](docs/guides/MAKEFILE_GUIDE.md) - Todos los comandos
+- [Testing Guide](docs/testing/TESTING_GUIDE.md) - Guía general de testing
+- [Hot Reload](docs/guides/HOT_RELOAD.md) - Configuración de desarrollo
+- [Verificación](docs/guides/VERIFICACION.md) - Checklist de deployment
 
 ## Arquitectura
 
 Ver `docs/FASE_0_PLANIFICACION.md` para detalles completos de arquitectura y decisiones de diseño.
 
+## 🚀 Quick Start
+
+```bash
+# 1. Copiar variables de entorno
+cp .env.example .env
+
+# 2. Setup completo del proyecto (primera vez)
+make setup-from-scratch
+
+# 3. Iniciar desarrollo
+make dev
+
+# 4. Acceder a:
+#    - Frontend: http://localhost:3000
+#    - Backend API: http://localhost:5000
+#    - Dash App: http://localhost:8050
+#    - Dash Embedded: http://localhost:5000/dash/
+```
+
+### Comandos más útiles:
+
+```bash
+make dev                    # Inicia todo en Docker
+make status                 # Ver estado de servicios
+make docker-logs            # Ver logs
+make db-reset               # Reset base de datos
+make clean-all              # Limpia todo
+make docker-rebuild-frontend # Rebuild frontend (nuevas deps)
+make help                   # Ver todos los comandos
+```
+
+📖 **[Ver guía completa de comandos →](docs/guides/MAKEFILE_GUIDE.md)**
+
+---
+
 ## Requisitos Previos
 
 - Docker & Docker Compose
 - Python 3.11+
-- Node.js 18+
+- Node.js 22.12+ (requerido por Vite 7)
 - Make (opcional, para usar el Makefile)
 
 ## Instalación Rápida
@@ -41,7 +87,7 @@ Ver `docs/FASE_0_PLANIFICACION.md` para detalles completos de arquitectura y dec
    ```bash
    cp .env.example .env
    ```
-   > **Nota**: El archivo `.env.example` está configurado por defecto para usar PostgreSQL con Docker. Si quieres usar otra base de datos, consulta [DATABASE_SETUP.md](DATABASE_SETUP.md).
+   > **Nota**: El archivo `.env.example` está configurado por defecto para usar PostgreSQL con Docker. Si quieres usar otra base de datos, consulta [DATABASE_SETUP.md](docs/database/DATABASE_SETUP.md).
 3. Ejecutar `make install-all` (o instalar dependencias manualmente)
 ## Ejecución de Servicios
 
@@ -96,7 +142,7 @@ El sistema soporta múltiples bases de datos:
 - **SQLite** (para desarrollo rápido sin Docker)
 - **Microsoft SQL Server** (para entornos corporativos)
 
-Para cambiar de base de datos o configurar bases de datos en la nube, consulta la guía completa: [DATABASE_SETUP.md](DATABASE_SETUP.md)
+Para cambiar de base de datos o configurar bases de datos en la nube, consulta la guía completa: [DATABASE_SETUP.md](docs/database/DATABASE_SETUP.md)
 
 ### Verificar Conexión
 

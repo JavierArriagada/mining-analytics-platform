@@ -17,18 +17,8 @@ def create_app(config_name=None):
     # Register Blueprints
     register_blueprints(app)
 
-    # Register CLI Commands
-    from .cli import register_commands
-    register_commands(app)
-
-    # Register Error Handlers
-    from .utils.errors import register_error_handlers
-    register_error_handlers(app)
-    
-    # Register Models (Import them so Alembic/SQLAlchemy detects them)
-    from app.models.user import User
-    from app.models.mining import MiningData
-    from app.models.kpi import KPISnapshot
+    # Register CLI commands
+    register_cli_commands(app)
 
     # Register Error Handlers (Optional, if file exists)
     try:
@@ -59,3 +49,8 @@ def register_blueprints(app):
     # Import blueprints here to avoid circular imports
     from .api import register_blueprints as register_api_blueprints
     register_api_blueprints(app)
+
+def register_cli_commands(app):
+    # Import and register CLI commands
+    from .cli import register_commands
+    register_commands(app)

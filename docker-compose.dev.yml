@@ -14,6 +14,11 @@ services:
       - FLASK_DEBUG=1
       - DATABASE_TYPE=postgresql
       - DATABASE_URL=postgresql://mining_user:mining_pass@db:5432/mining_analytics
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - mining-net
 
   frontend:
     command: npm run dev -- --host 0.0.0.0
@@ -22,6 +27,8 @@ services:
     volumes:
       - ./frontend:/app
       - /app/node_modules
+    networks:
+      - mining-net
 
   dash:
     command: python app/app.py
@@ -33,6 +40,11 @@ services:
       - DASH_DEBUG=true
       - DATABASE_TYPE=postgresql
       - DATABASE_URL=postgresql://mining_user:mining_pass@db:5432/mining_analytics
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - mining-net
 
   db:
     image: postgres:15-alpine
@@ -46,6 +58,11 @@ services:
       - postgres_data:/var/lib/postgresql/data
     networks:
       - mining-net
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U mining_user -d mining_analytics"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
 
 volumes:
   postgres_data:
