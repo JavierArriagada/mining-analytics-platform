@@ -1,6 +1,6 @@
 .DEFAULT_GOAL := help
 
-.PHONY: help install-all install-backend install-frontend install-dash dev dev-backend dev-frontend dev-dash db-init db-seed db-clean db-reset test test-backend test-frontend docker-build docker-up docker-down docker-logs lint format clean
+.PHONY: help install-all install-backend install-frontend install-dash update-frontend dev dev-backend dev-frontend dev-dash db-init db-seed db-clean db-reset test test-backend test-frontend docker-build docker-up docker-down docker-logs lint format clean
 
 help:
 	@echo "Mining Analytics Platform - Comandos Disponibles"
@@ -10,6 +10,9 @@ help:
 
 # Instalación
 install-all: install-backend install-frontend install-dash ## Instala dependencias de todos los módulos
+
+update-frontend: ## Actualiza dependencias del frontend
+	cd frontend && $(MAKE) update
 
 install-backend:
 	cd backend && $(MAKE) install
@@ -63,13 +66,19 @@ db-clean: ## Limpia la base de datos
 db-reset: db-clean db-seed ## Reinicio completo de DB (Clean + Init + Seed)
 
 # Testing
-test: test-backend test-frontend ## Ejecuta todos los tests
+test: test-backend test-frontend ## Ejecuta todos los tests (Backend + Frontend)
 
-test-backend:
+test-backend: ## Ejecuta tests del backend
 	cd backend && $(MAKE) test
 
-test-frontend:
+test-frontend: ## Ejecuta tests del frontend
 	cd frontend && $(MAKE) test
+
+test-backend-only: ## Solo tests backend (alias)
+	@$(MAKE) test-backend
+
+test-frontend-only: ## Solo tests frontend (alias)
+	@$(MAKE) test-frontend
 
 # Docker General
 docker-build: ## Construye las imágenes Docker

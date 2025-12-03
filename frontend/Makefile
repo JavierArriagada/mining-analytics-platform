@@ -1,6 +1,9 @@
 install:
 	npm install
 
+update: ## Actualiza e instala nuevas dependencias
+	npm install
+
 dev:
 	npm run dev
 

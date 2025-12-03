@@ -12,15 +12,19 @@ export interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
 }
 
 const Input = forwardRef<HTMLInputElement, InputProps>(
-  ({ className, type, error, label, ...props }, ref) => {
+  ({ className, type, error, label, id, ...props }, ref) => {
+    // Generate a unique ID if not provided
+    const inputId = id || `input-${Math.random().toString(36).substr(2, 9)}`;
+    
     return (
       <div className="w-full">
         {label && (
-          <label className="mb-2 block text-sm font-medium text-gray-900">
+          <label htmlFor={inputId} className="mb-2 block text-sm font-medium text-gray-900">
             {label}
           </label>
         )}
         <input
+          id={inputId}
           type={type}
           className={cn(
             'flex h-10 w-full rounded-md border border-gray-300 bg-white px-3 py-2 text-sm placeholder:text-gray-400 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent disabled:cursor-not-allowed disabled:opacity-50',
