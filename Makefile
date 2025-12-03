@@ -25,6 +25,8 @@ info: ## Muestra información del proyecto
 	@echo ""
 	@echo "Comandos principales:"
 	@echo "  make dev              - Inicia todo en Docker"
+	@echo "  make docker-stop      - Detiene servicios sin eliminarlos"
+	@echo "  make docker-down      - Detiene y elimina contenedores"
 	@echo "  make setup-from-scratch - Configura proyecto desde cero"
 	@echo "  make clean-all        - Limpia todo"
 	@echo "  make status           - Ver estado de servicios"
@@ -137,6 +139,9 @@ docker-build: ## Construye las imágenes Docker
 docker-up: ## Levanta contenedores en segundo plano
 	docker-compose -f docker-compose.yml -f docker-compose.dev.yml up -d
 
+docker-stop: ## Detiene contenedores sin eliminarlos
+	docker-compose -f docker-compose.yml -f docker-compose.dev.yml stop
+
 docker-down: ## Detiene y elimina contenedores
 	docker-compose -f docker-compose.yml -f docker-compose.dev.yml down
 
@@ -238,17 +243,29 @@ setup-from-scratch: ## 🚀 Configura TODO el proyecto desde cero
 	@echo "Paso 6: Inicializando y poblando base de datos..."
 	@$(MAKE) db-reset
 	@echo ""
+	@echo "Paso 7: Deteniendo contenedores..."
+	@$(MAKE) docker-stop
+	@echo ""
 	@echo "============================================"
-	@echo "✅ PROYECTO LISTO!"
+	@echo "✅ PROYECTO LISTO E INSTALADO!"
 	@echo "============================================"
 	@echo ""
-	@echo "Los servicios están corriendo. Puedes acceder a:"
+	@echo "Los servicios están DETENIDOS pero instalados y configurados."
+	@echo ""
+	@echo "Para iniciar los servicios usa:"
+	@echo "  make docker-up       - Inicia en segundo plano"
+	@echo "  make dev             - Inicia con logs visibles"
+	@echo ""
+	@echo "URLs disponibles cuando inicies:"
 	@echo "  - Backend API:    http://localhost:5000"
 	@echo "  - Frontend:       http://localhost:3000"
 	@echo "  - Dash App:       http://localhost:8050"
 	@echo ""
-	@echo "Para ver logs: make docker-logs"
-	@echo "Para detener:  make docker-down"
+	@echo "Otros comandos útiles:"
+	@echo "  make docker-stop     - Detiene servicios sin eliminarlos"
+	@echo "  make docker-down     - Detiene y elimina contenedores"
+	@echo "  make docker-logs     - Ver logs de los servicios"
+	@echo "  make status          - Ver estado de los servicios"
 	@echo ""
 
 hard-reset: setup-from-scratch ## 🔄 Reset completo (alias de setup-from-scratch)
