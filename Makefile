@@ -84,6 +84,15 @@ docker-down: ## Detiene y elimina contenedores
 docker-logs: ## Muestra logs de contenedores
 	docker-compose -f docker-compose.yml -f docker-compose.dev.yml logs -f
 
+docker-rebuild-frontend: ## Reconstruye el contenedor de frontend (útil nuevas dependencias)
+	docker-compose -f docker-compose.yml -f docker-compose.dev.yml up -d --build --force-recreate -V frontend
+
+docker-rebuild-backend: ## Reconstruye el contenedor de backend
+	docker-compose -f docker-compose.yml -f docker-compose.dev.yml up -d --build --force-recreate -V backend
+
+docker-rebuild-all: ## Reconstruye todos los contenedores
+	docker-compose -f docker-compose.yml -f docker-compose.dev.yml up -d --build --force-recreate -V
+
 # Utilidades
 lint: ## Ejecuta linters en backend y frontend
 	cd backend && $(MAKE) lint

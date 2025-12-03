@@ -6,24 +6,26 @@ Plataforma de analítica para minería con React, Flask y Dash.
 
 **¡IMPORTANTE!** Este proyecto tiene documentación completa organizada por fases:
 
-- 📖 **[ÍNDICE DE DOCUMENTACIÓN](DOCUMENTACION_INDICE.md)** ← **EMPIEZA AQUÍ**
+- 📖 **[ÍNDICE DE DOCUMENTACIÓN](docs/DOCUMENTACION_INDICE.md)** ← **EMPIEZA AQUÍ**
 
 ### Documentación por Fase
-- [Fase 0: Planificación y Arquitectura](FASE_0_PLANIFICACION.md)
-- [Fase 1: Infraestructura Base](FASE_1_INFRAESTRUCTURA.md)
-- [Fase 2: Backend Core](FASE_2_BACKEND_CORE.md)
+- [Fase 0: Planificación y Arquitectura](docs/FASE_0_PLANIFICACION.md)
+- [Fase 1: Infraestructura Base](docs/FASE_1_INFRAESTRUCTURA.md)
+- [Fase 2: Backend Core](docs/FASE_2_BACKEND_CORE.md)
 - [Fase 2.1: API REST y Servicios](backend/FASE_2.1_DOCUMENTACION.md)
+- [Fase 3: Frontend React/TypeScript](docs/FASE_3_FRONTEND.md)
 
 ### Referencias Rápidas
+- [Guía de Comandos Make](docs/MAKEFILE_GUIDE.md) - Todos los comandos disponibles
 - [API Reference](backend/API_REFERENCE.md) - Endpoints y ejemplos
 - [Testing Guide](backend/tests/README.md) - Cómo ejecutar tests
 - [Backend README](backend/README.md) - Backend overview
-- [Database Setup](DATABASE_SETUP.md) - Configuración de bases de datos (PostgreSQL, SQLite, MSSQL, Cloud)
-- [Quick Fix](QUICK_FIX.md) - Solución rápida para problemas de conexión a BD
+- [Database Setup](docs/DATABASE_SETUP.md) - Configuración de bases de datos (PostgreSQL, SQLite, MSSQL, Cloud)
+- [Quick Fix](docs/QUICK_FIX.md) - Solución rápida para problemas de conexión a BD
 
 ## Arquitectura
 
-Ver `FASE_0_PLANIFICACION.md` para detalles completos de arquitectura y decisiones de diseño.
+Ver `docs/FASE_0_PLANIFICACION.md` para detalles completos de arquitectura y decisiones de diseño.
 
 ## Requisitos Previos
 
